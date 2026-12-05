@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy Birthday, Kajal! 🎂♥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #b81d24;
+            --crimson-dark: #8e1319;
+            --crimson-light: #e03c43;
+            --gingham-red: rgba(212, 36, 44, 0.55);
+            --paper-line: rgba(180, 196, 212, 0.36);
+            --font-hand: 'Patrick Hand', cursive;
+            --font-cute: 'Fredoka', sans-serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-note: 'Caveat', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            font-family: var(--font-hand);
+            color: var(--crimson);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* ================= RED & WHITE GINGHAM TABLECLOTH BACKGROUND ================= */
+        .gingham-bg {
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(90deg, var(--gingham-red) 50%, transparent 50%),
+                linear-gradient(var(--gingham-red) 50%, transparent 50%);
+            background-size: 40px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(14px, 3.2vw, 34px);
+        }
+
+        /* ================= GRAPH PAPER NOTEBOOK CANVAS ================= */
+        .notebook-frame {
+            position: relative;
+            width: 100%;
+            max-width: 880px;
+            height: min(88dvh, 600px);
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px);
+            background-size: 24px 24px;
+            border-radius: 18px;
+            border: 2px solid rgba(184, 29, 36, 0.22);
+            box-shadow:
+                0 18px 45px rgba(105, 14, 18, 0.24),
+                0 4px 12px rgba(105, 14, 18, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        /* Inner clip area for slides and bunting */
+        .notebook-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(14px, 3vw, 28px);
+        }
+
+        /* ================= CORNER TEXTURED CRIMSON STARS ================= */
+        .corner-star {
+            position: absolute;
+            width: clamp(72px, 13vw, 126px);
+            height: clamp(72px, 13vw, 126px);
+            pointer-events: none;
+            z-index: 30;
+            filter: drop-shadow(0 6px 10px rgba(110, 10, 15, 0.28));
+        }
+        .corner-star.top-right {
+            top: clamp(-24px, -3.5vw, -36px);
+            right: clamp(-20px, -3vw, -32px);
+            transform: rotate(14deg);
+        }
+        .corner-star.bottom-left {
+            bottom: clamp(-24px, -3.5vw, -36px);
+            left: clamp(-20px, -3vw, -32px);
+            transform: rotate(-18deg);
+        }
+
+        /* ================= SWAYING BUNTING FLAGS ================= */
+        .bunting-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: clamp(58px, 11vw, 96px);
+            pointer-events: none;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 6px;
+        }
+        .bunting-svg {
+            width: 40%;
+            max-width: 260px;
+            height: 100%;
+            transform-origin: top center;
+            animation: swayBunting 4.2s ease-in-out infinite alternate;
+        }
+        .bunting-svg.right {
+            animation-delay: -2.1s;
+        }
+        @keyframes swayBunting {
+            from { transform: rotate(-1.8deg); }
+            to { transform: rotate(1.8deg); }
+        }
+
+        /* ================= FULLSCREEN INTERACTIVE FX CANVAS ================= */
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 45;
+        }
+
+        /* ================= AUDIO TOGGLE BUTTON ================= */
+        .audio-toggle {
+            position: fixed;
+            top: max(10px, env(safe-area-inset-top));
+            right: max(10px, env(safe-area-inset-right));
+            z-index: 60;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            border: 2px solid var(--crimson);
+            color: var(--crimson);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(142, 19, 25, 0.18);
+            transition: transform 0.16s ease;
+        }
+        .audio-toggle:active { transform: scale(0.92); }
+
+        /* ================= SLIDE SYSTEM ================= */
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: clamp(46px, 8vw, 66px) clamp(14px, 4vw, 36px) clamp(16px, 3.5vw, 28px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(10px);
+            transition: opacity 0.4s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10;
+        }
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            z-index: 15;
+        }
+
+        /* ================= SCRAPBOOK BUTTONS ================= */
+        .pill-btn {
+            font-family: var(--font-cute);
+            font-weight: 600;
+            font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+            padding: 0.45rem 1.55rem;
+            border-radius: 999px;
+            border: 2.2px solid var(--crimson);
+            background: #ffffff;
+            color: var(--crimson);
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(184, 29, 36, 0.18);
+            transition: transform 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .pill-btn:hover {
+            background: #fff3f4;
+            transform: translateY(-1px);
+        }
+        .pill-btn:active {
+            transform: translateY(2px) scale(0.97);
+        }
+        .pill-btn.solid {
+            background: var(--crimson);
+            color: #ffffff;
+            box-shadow: 0 4px 0 var(--crimson-dark);
+        }
+        .pill-btn.solid:hover {
+            background: var(--crimson-light);
+        }
+
+        /* Glossy YES / NO Buttons */
+        .choice-btn {
+            font-family: var(--font-cute);
+            font-weight: 700;
+            font-size: clamp(1rem, 2.8vw, 1.15rem);
+            padding: 0.5rem 1.5rem;
+            border-radius: 999px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1), inset 0 2px 3px rgba(255, 255, 255, 0.8);
+            transition: transform 0.15s ease;
+        }
+        .choice-btn:active { transform: scale(0.95); }
+        .choice-yes {
+            background: linear-gradient(180deg, #f3fcf0 0%, #dcf5d5 100%);
+            border-color: #6cc260;
+            color: #2f7d25;
+        }
+        .choice-no {
+            background: linear-gradient(180deg, #fff5f5 0%, #ffe0e0 100%);
+            border-color: #eb6a6a;
+            color: #c22b2b;
+        }
+
+        /* ================= SLIDE 1: CAKE FLAME, SMOKE & BUNNY ================= */
+        .flame-anim {
+            transform-origin: 150px 72px;
+            animation: flameFlicker 0.65s ease-in-out infinite alternate;
+        }
+        @keyframes flameFlicker {
+            0% { transform: scale(0.95, 1.05) rotate(-3deg); }
+            100% { transform: scale(1.06, 0.95) rotate(3deg); }
+        }
+        .sparkler-anim {
+            transform-origin: 178px 66px;
+            animation: sparkPulse 0.7s ease-in-out infinite alternate;
+        }
+        @keyframes sparkPulse {
+            from { transform: scale(0.88) rotate(-6deg); opacity: 0.85; }
+            to { transform: scale(1.12) rotate(6deg); opacity: 1; }
+        }
+        .smoke-path {
+            opacity: 0;
+        }
+        .smoke-path.rising {
+            animation: smokeDrift 1.4s ease-out forwards;
+        }
+        @keyframes smokeDrift {
+            0% { opacity: 0.85; transform: translateY(4px) scale(0.7); }
+            60% { opacity: 0.5; transform: translateY(-16px) translateX(5px) scale(1.15); }
+            100% { opacity: 0; transform: translateY(-34px) translateX(-4px) scale(1.45); }
+        }
+        .bunny-bounce {
+            animation: bunnyHop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+        }
+        @keyframes bunnyHop {
+            from { transform: translateY(0px) rotate(-2deg); }
+            to { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        /* ================= SLIDE 2: 3D CRIMSON GIFT BOX ================= */
+        .gift-float {
+            animation: gentleFloat 2.8s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        /* ================= SLIDE 3: ANGRY DUCK WOBBLE ================= */
+        .duck-wobble {
+            transform-origin: center bottom;
+            animation: duckShake 0.45s ease-in-out infinite alternate;
+        }
+        @keyframes duckShake {
+            0% { transform: rotate(-4deg) scale(1); }
+            100% { transform: rotate(4deg) scale(1.03); }
+        }
+
+        /* ================= SLIDE 4: PULSING STITCHED HEART CARD ================= */
+        .crimson-card {
+            width: clamp(230px, 64vw, 310px);
+            height: clamp(160px, 42vw, 205px);
+            background: linear-gradient(145deg, #c7242b 0%, #9e151c 100%);
+            border-radius: 10px;
+            box-shadow: 0 14px 28px rgba(130, 15, 22, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+        .crimson-card:hover { transform: scale(1.02); }
+        .crimson-card:active { transform: scale(0.97); }
+        .heart-patch {
+            animation: patchPulse 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(70, 5, 10, 0.3));
+        }
+        @keyframes patchPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* ================= SLIDE 5: FLORK STRETCHING ARMS ================= */
+        .flork-arm-left {
+            transform-origin: 76px 128px;
+            animation: armStretchL 1.8s ease-in-out infinite alternate;
+        }
+        .flork-arm-right {
+            transform-origin: 144px 128px;
+            animation: armStretchR 1.8s ease-in-out infinite alternate;
+        }
+        @keyframes armStretchL {
+            from { transform: rotate(4deg) scaleX(0.95); }
+            to { transform: rotate(-6deg) scaleX(1.08); }
+        }
+        @keyframes armStretchR {
+            from { transform: rotate(-4deg) scaleX(0.95); }
+            to { transform: rotate(6deg) scaleX(1.08); }
+        }
+
+        /* ================= SLIDE 6: INTERACTIVE SQUISH-HUG BEARS ================= */
+        .bears-hug-wrap {
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bears-hug-wrap.squishing {
+            animation: bearSquish 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes bearSquish {
+            0% { transform: scale(1, 1); }
+            35% { transform: scale(1.1, 0.88); }
+            70% { transform: scale(0.95, 1.06); }
+            100% { transform: scale(1, 1); }
+        }
+
+        /* ================= SLIDE 8: SIMPLE & SMALL FINALE NOTE ================= */
+        .finale-note {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            background: #fffdf8;
+            border: 2px solid rgba(184, 29, 36, 0.22);
+            border-radius: 12px;
+            padding: clamp(18px, 4vw, 26px) clamp(18px, 4.5vw, 28px);
+            box-shadow: 0 12px 26px rgba(130, 20, 26, 0.14);
+            text-align: center;
+        }
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            width: 68px;
+            height: 22px;
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(90deg, rgba(212, 36, 44, 0.52) 50%, transparent 50%),
+                linear-gradient(rgba(212, 36, 44, 0.52) 50%, transparent 50%);
+            background-size: 10px 10px;
+            opacity: 0.92;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+            border-radius: 2px;
+        }
+        .washi-tape.left { left: 16px; transform: rotate(-16deg); }
+        .washi-tape.right { right: 16px; transform: rotate(16deg); }
+    </style>
+</head>
+<body>
+
+    <!-- Fullscreen Canvas for Sparkles, Confetti & Click-Anywhere Hearts -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Top-Right Audio Toggle -->
+    <button id="audio-toggle" class="audio-toggle" aria-label="Toggle sound">
+        <svg id="audio-on-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+        </svg>
+        <svg id="audio-off-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"></path>
+        </svg>
+    </button>
+
+    <!-- Red & White Gingham Tablecloth Wrapper -->
+    <main class="gingham-bg">
+        <div class="notebook-frame">
+
+            <!-- Textured Crimson Corner Star (Top-Right) -->
+            <svg class="corner-star top-right" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                    <radialGradient id="starGrad1" cx="40%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#c9232b"/>
+                        <stop offset="65%" stop-color="#8f1118"/>
+                        <stop offset="100%" stop-color="#61090e"/>
+                    </radialGradient>
+                </defs>
+                <path d="M60 8 L74 42 L111 45 L82 69 L92 106 L60 86 L28 106 L38 69 L9 45 L46 42 Z"
+                      fill="url(#starGrad1)" stroke="#5c0a0e" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M60 18 L70 44 L98 47 L76 66 L83 94 L60 79 L37 94 L44 66 L22 47 L50 44 Z"
+                      fill="none" stroke="rgba(255,210,210,0.22)" stroke-width="2" stroke-dasharray="3 4"/>
+            </svg>
+
+            <!-- Textured Crimson Corner Star (Bottom-Left) -->
+            <svg class="corner-star bottom-left" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M60 8 L74 42 L111 45 L82 69 L92 106 L60 86 L28 106 L38 69 L9 45 L46 42 Z"
+                      fill="url(#starGrad1)" stroke="#5c0a0e" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M60 18 L70 44 L98 47 L76 66 L83 94 L60 79 L37 94 L44 66 L22 47 L50 44 Z"
+                      fill="none" stroke="rgba(255,210,210,0.22)" stroke-width="2" stroke-dasharray="3 4"/>
+            </svg>
+
+            <div class="notebook-inner">
+                <!-- Swaying Hand-Drawn Red & White Bunting Flags -->
+                <div class="bunting-top" aria-hidden="true">
+                    <svg class="bunting-svg left" viewBox="0 0 240 85" fill="none">
+                        <path d="M4 4 Q115 62 232 10" stroke="#b81d24" stroke-width="2.2" stroke-linecap="round"/>
+                        <polygon points="18,12 52,26 26,46" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <line x1="26" y1="22" x2="40" y2="32" stroke="#b81d24" stroke-width="1.5"/>
+                        <polygon points="62,30 98,38 74,62" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <circle cx="79" cy="43" r="2.2" fill="#b81d24"/>
+                        <circle cx="86" cy="47" r="2.2" fill="#b81d24"/>
+                        <polygon points="108,39 144,39 126,65" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <line x1="118" y1="45" x2="134" y2="45" stroke="#b81d24" stroke-width="1.5"/>
+                        <line x1="121" y1="52" x2="131" y2="52" stroke="#b81d24" stroke-width="1.5"/>
+                        <polygon points="154,36 188,28 176,56" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <circle cx="172" cy="40" r="2.5" fill="#b81d24"/>
+                        <polygon points="196,24 226,12 218,40" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                    </svg>
+
+                    <svg class="bunting-svg right" viewBox="0 0 240 85" fill="none">
+                        <path d="M8 10 Q125 62 236 4" stroke="#b81d24" stroke-width="2.2" stroke-linecap="round"/>
+                        <polygon points="14,12 44,24 22,40" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <polygon points="52,28 86,36 64,56" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <circle cx="68" cy="40" r="2.5" fill="#b81d24"/>
+                        <polygon points="96,39 132,39 114,65" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <line x1="106" y1="45" x2="122" y2="45" stroke="#b81d24" stroke-width="1.5"/>
+                        <polygon points="142,38 178,30 166,62" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                        <circle cx="160" cy="44" r="2.2" fill="#b81d24"/>
+                        <polygon points="188,26 222,12 214,46" fill="#fff" stroke="#b81d24" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <!-- ==================== SLIDE 1: MAKE A WISH & BLOW ==================== -->
+                <section id="slide-1" class="slide active" aria-label="Birthday cake">
+                    <div class="text-center mb-1 sm:mb-2">
+                        <div style="font-family: var(--font-script); font-size: clamp(2.1rem, 5.5vw, 3.1rem); line-height: 0.9;" class="text-[#b81d24]">Happy</div>
+                        <div style="font-family: var(--font-cute); letter-spacing: 0.14em; font-size: clamp(1rem, 2.8vw, 1.35rem);" class="font-bold text-[#b81d24] uppercase">Birthday</div>
+                    </div>
+
+                    <div class="w-full max-w-[700px] grid grid-cols-1 sm:grid-cols-[1fr_1.45fr_1fr] items-center justify-items-center gap-2 sm:gap-4">
+                        <!-- Left: Make a wish + Blow / Next -->
+                        <div class="flex flex-col items-center gap-2 order-2 sm:order-1">
+                            <p id="wish-prompt" class="text-xl sm:text-2xl font-semibold text-[#b81d24] m-0">Make a wish</p>
+                            <button id="blow-btn" class="pill-btn">Blow</button>
+                            <button id="slide1-next" class="pill-btn hidden">next →</button>
+                        </div>
+
+                        <!-- Center: Hand-drawn Two-Tier Birthday Cake -->
+                        <div class="order-1 sm:order-2 flex justify-center">
+                            <svg class="w-[210px] sm:w-[255px] h-auto" viewBox="0 0 300 250" fill="none">
+                                <!-- Floating Hearts -->
+                                <path d="M214 78 C214 71, 204 71, 204 78 C204 85, 214 91, 214 91 C214 91, 224 85, 224 78 C224 71, 214 71, 214 78 Z" stroke="#b81d24" stroke-width="2" fill="none"/>
+                                <path d="M234 98 C234 93, 227 93, 227 98 C227 103, 234 107, 234 107 C234 107, 241 103, 241 98 C241 93, 234 93, 234 98 Z" stroke="#b81d24" stroke-width="1.8" fill="none"/>
+
+                                <!-- Rising Smoke Wisps (shown after blowing) -->
+                                <g id="cake-smoke" class="smoke-path">
+                                    <path d="M150 66 Q142 54 152 44 Q160 34 148 24" stroke="#9e8b8e" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                                    <path d="M156 62 Q165 50 157 40" stroke="#b8a8aa" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                </g>
+
+                                <!-- Candle Flame -->
+                                <g id="candle-flame" class="flame-anim">
+                                    <path d="M150 38 C161 52, 160 66, 150 71 C140 66, 139 52, 150 38 Z" fill="#ff7b3b" stroke="#b81d24" stroke-width="2"/>
+                                    <path d="M150 50 C155 57, 154 65, 150 68 C146 65, 145 57, 150 50 Z" fill="#ffe066"/>
+                                </g>
+
+                                <!-- Candle Stick -->
+                                <rect x="144" y="72" width="12" height="44" rx="3" fill="#fff" stroke="#b81d24" stroke-width="2.4"/>
+                                <line x1="145" y1="84" x2="155" y2="79" stroke="#b81d24" stroke-width="1.8"/>
+                                <line x1="145" y1="96" x2="155" y2="91" stroke="#b81d24" stroke-width="1.8"/>
+                                <line x1="145" y1="108" x2="155" y2="103" stroke="#b81d24" stroke-width="1.8"/>
+
+                                <!-- Sparkler Stick & Starburst -->
+                                <line x1="176" y1="115" x2="178" y2="68" stroke="#b81d24" stroke-width="2.2" stroke-linecap="round"/>
+                                <g class="sparkler-anim">
+                                    <path d="M178 48 L181 61 L194 58 L184 67 L192 78 L180 72 L172 82 L173 69 L162 66 L174 62 Z" fill="#fff5d6" stroke="#b81d24" stroke-width="1.8" stroke-linejoin="round"/>
+                                </g>
+
+                                <!-- Top Tier -->
+                                <path d="M102 126 C102 114, 198 114, 198 126 L198 164 C198 172, 102 172, 102 164 Z" fill="#fff" stroke="#b81d24" stroke-width="2.6"/>
+                                <ellipse cx="150" cy="126" rx="48" ry="11" fill="#fff" stroke="#b81d24" stroke-width="2.4"/>
+                                <!-- Top Frosting Drip -->
+                                <path d="M102 132 Q114 146 126 136 Q138 150 150 138 Q162 150 174 136 Q186 146 198 132" stroke="#b81d24" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+                                <!-- Bottom Tier -->
+                                <path d="M74 172 C74 158, 226 158, 226 172 L226 218 C226 230, 74 230, 74 218 Z" fill="#fff" stroke="#b81d24" stroke-width="2.6"/>
+                                <!-- Bottom Frosting Drip -->
+                                <path d="M74 180 Q90 198 108 184 Q126 202 150 186 Q174 202 192 184 Q210 198 226 180" stroke="#b81d24" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+                                <!-- Cake Plate -->
+                                <ellipse cx="150" cy="224" rx="92" ry="15" fill="none" stroke="#b81d24" stroke-width="2.6"/>
+                            </svg>
+                        </div>
+
+                        <!-- Right: Party Popper -> Swaps to Cheering Bunny after Blow -->
+                        <div class="order-3 flex justify-center items-center h-[100px] sm:h-[130px]">
+                            <!-- Party Popper Doodle -->
+                            <svg id="popper-doodle" class="w-[84px] sm:w-[110px] h-auto" viewBox="0 0 120 120" fill="none">
+                                <polygon points="36,46 88,96 22,82" fill="#fff" stroke="#b81d24" stroke-width="2.4" stroke-linejoin="round"/>
+                                <line x1="32" y1="62" x2="62" y2="88" stroke="#b81d24" stroke-width="2"/>
+                                <line x1="42" y1="52" x2="76" y2="82" stroke="#b81d24" stroke-width="2"/>
+                                <path d="M36 38 Q28 22 44 16" stroke="#b81d24" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M52 44 Q68 24 84 32" stroke="#b81d24" stroke-width="2.2" stroke-linecap="round"/>
+                                <circle cx="22" cy="28" r="4" stroke="#b81d24" stroke-width="2"/>
+                                <circle cx="66" cy="18" r="3" fill="#b81d24"/>
+                                <path d="M84 46 L94 42" stroke="#b81d24" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+
+                            <!-- Cheering Bunny Doodle (Hidden until Blow) -->
+                            <svg id="bunny-doodle" class="w-[92px] sm:w-[118px] h-auto hidden bunny-bounce" viewBox="0 0 130 130" fill="none">
+                                <!-- Ears -->
+                                <ellipse cx="50" cy="30" rx="10" ry="24" transform="rotate(-10 50 30)" fill="#fff" stroke="#3d2426" stroke-width="2.4"/>
+                                <ellipse cx="50" cy="32" rx="4.5" ry="14" transform="rotate(-10 50 32)" fill="#ffc2cc"/>
+                                <ellipse cx="80" cy="30" rx="10" ry="24" transform="rotate(10 80 30)" fill="#fff" stroke="#3d2426" stroke-width="2.4"/>
+                                <ellipse cx="80" cy="32" rx="4.5" ry="14" transform="rotate(10 80 32)" fill="#ffc2cc"/>
+                                <!-- Head & Body -->
+                                <ellipse cx="65" cy="76" rx="33" ry="30" fill="#fff" stroke="#3d2426" stroke-width="2.4"/>
+                                <!-- Happy > < Eyes -->
+                                <path d="M47 70 L55 74 L47 78" stroke="#3d2426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M83 70 L75 74 L83 78" stroke="#3d2426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Blushing Cheeks -->
+                                <ellipse cx="43" cy="82" rx="6" ry="3.5" fill="#ff9eb5"/>
+                                <ellipse cx="87" cy="82" rx="6" ry="3.5" fill="#ff9eb5"/>
+                                <!-- Open Happy Mouth -->
+                                <path d="M60 80 Q65 92 70 80 Z" fill="#ff6b8b" stroke="#3d2426" stroke-width="2"/>
+                                <!-- Party Horn -->
+                                <polygon points="20,96 42,84 44,96" fill="#ffd166" stroke="#3d2426" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 2: GIFT BOX PROMPT ==================== -->
+                <section id="slide-2" class="slide" aria-label="Open your gift">
+                    <h2 style="font-family: var(--font-cute);" class="text-2xl sm:text-4xl font-bold text-[#b81d24] text-center m-0">
+                        Happy birthday, Kajal!
+                    </h2>
+                    <p class="text-xl sm:text-2xl text-[#b81d24] mt-1 mb-3 text-center">Open your gift?</p>
+
+                    <!-- Glossy 3D-Styled Crimson Gift Box with Champagne-Gold Bow -->
+                    <div class="gift-float my-2">
+                        <svg class="w-[165px] sm:w-[205px] h-auto drop-shadow-xl" viewBox="0 0 220 210" fill="none">
+                            <defs>
+                                <linearGradient id="boxFront" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#e3343c"/>
+                                    <stop offset="100%" stop-color="#a8131a"/>
+                                </linearGradient>
+                                <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#b81a21"/>
+                                    <stop offset="100%" stop-color="#7d0c11"/>
+                                </linearGradient>
+                                <linearGradient id="goldRib" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#c99a5b"/>
+                                    <stop offset="45%" stop-color="#fff0cc"/>
+                                    <stop offset="100%" stop-color="#b88446"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Shadow -->
+                            <ellipse cx="110" cy="196" rx="72" ry="11" fill="rgba(120,15,20,0.18)"/>
+                            <!-- Left & Right Box Faces -->
+                            <polygon points="36,84 110,110 110,194 36,166" fill="url(#boxSide)"/>
+                            <polygon points="184,84 110,110 110,194 184,166" fill="url(#boxFront)"/>
+                            <!-- Gold Vertical Ribbons -->
+                            <polygon points="65,94 81,100 81,183 65,177" fill="url(#goldRib)"/>
+                            <polygon points="139,100 155,94 155,177 139,183" fill="url(#goldRib)"/>
+                            <!-- Lid -->
+                            <polygon points="28,68 110,94 192,68 110,44" fill="#ef474f"/>
+                            <polygon points="28,68 110,94 110,116 28,88" fill="#a6161d"/>
+                            <polygon points="192,68 110,94 110,116 192,88" fill="#d4262e"/>
+                            <!-- Gold Lid Ribbons -->
+                            <polygon points="62,56 78,61 158,86 142,91" fill="url(#goldRib)"/>
+                            <polygon points="158,56 142,61 62,86 78,91" fill="url(#goldRib)"/>
+                            <polygon points="62,79 78,84 78,105 62,100" fill="url(#goldRib)"/>
+                            <polygon points="142,84 158,79 158,100 142,105" fill="url(#goldRib)"/>
+                            <!-- Lush Champagne-Gold Satin Bow -->
+                            <path d="M110 66 C82 26, 46 36, 62 62 C74 74, 98 68, 110 66 Z" fill="url(#goldRib)" stroke="#a67638" stroke-width="1.5"/>
+                            <path d="M110 66 C138 26, 174 36, 158 62 C146 74, 122 68, 110 66 Z" fill="url(#goldRib)" stroke="#a67638" stroke-width="1.5"/>
+                            <path d="M110 64 C94 24, 126 24, 110 64 Z" fill="#fff2d4" stroke="#a67638" stroke-width="1.5"/>
+                            <ellipse cx="110" cy="66" rx="11" ry="8" fill="#f5d598" stroke="#a67638" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-4 mt-3">
+                        <button id="btn-yes" class="choice-btn choice-yes">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#5cb85c] text-white text-sm">✓</span>
+                            YES
+                        </button>
+                        <button id="btn-no" class="choice-btn choice-no">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#e04f4f] text-white text-sm">✕</span>
+                            NO
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 3: ANGRY DUCK TRAP ==================== -->
+                <section id="slide-3" class="slide" aria-label="How dare you">
+                    <h2 style="font-family: var(--font-cute);" class="text-2xl sm:text-4xl font-bold text-[#b81d24] mb-2 text-center">
+                        how dare you???
+                    </h2>
+
+                    <!-- Wobbling Angry Yellow Duck Holding Kitchen Knife -->
+                    <div class="duck-wobble my-1">
+                        <svg class="w-[175px] sm:w-[215px] h-auto" viewBox="0 0 220 210" fill="none">
+                            <!-- Feet -->
+                            <ellipse cx="86" cy="190" rx="18" ry="8" fill="#ff9824" stroke="#222" stroke-width="3"/>
+                            <ellipse cx="134" cy="190" rx="18" ry="8" fill="#ff9824" stroke="#222" stroke-width="3"/>
+                            <!-- Chubby Yellow Body -->
+                            <path d="M52 124 C50 62, 74 36, 112 36 C150 36, 174 66, 174 126 C174 168, 148 188, 112 188 C74 188, 52 168, 52 124 Z" fill="#ffe61a" stroke="#222" stroke-width="3.5"/>
+                            <!-- Angry Vein Symbol -->
+                            <path d="M62 46 Q72 52 66 62 M76 42 Q72 52 84 52 M66 64 Q76 58 82 68" stroke="#e61c24" stroke-width="3.2" stroke-linecap="round"/>
+                            <!-- Angry Eyebrows & Eyes -->
+                            <circle cx="88" cy="88" r="6" fill="#222"/>
+                            <circle cx="138" cy="88" r="6" fill="#222"/>
+                            <line x1="76" y1="74" x2="100" y2="83" stroke="#222" stroke-width="3.2" stroke-linecap="round"/>
+                            <line x1="150" y1="74" x2="126" y2="83" stroke="#222" stroke-width="3.2" stroke-linecap="round"/>
+                            <!-- Beak -->
+                            <ellipse cx="113" cy="100" rx="22" ry="11" fill="#ff9824" stroke="#222" stroke-width="3"/>
+                            <line x1="94" y1="100" x2="132" y2="100" stroke="#222" stroke-width="2.5"/>
+                            <!-- Cartoon Kitchen Knife -->
+                            <g transform="rotate(-8 110 140)">
+                                <rect x="44" y="132" width="34" height="12" rx="4" fill="#6b4423" stroke="#222" stroke-width="2.8"/>
+                                <path d="M78 131 L142 124 C144 139, 134 150, 78 147 Z" fill="#dce7ee" stroke="#222" stroke-width="2.8" stroke-linejoin="round"/>
+                                <path d="M84 142 L134 136" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                            <!-- Wing gripping handle -->
+                            <ellipse cx="64" cy="138" rx="14" ry="10" fill="#ffe61a" stroke="#222" stroke-width="3"/>
+                        </svg>
+                    </div>
+
+                    <button id="btn-try-again" class="pill-btn mt-2" style="text-decoration: underline; border-width: 2.5px;">
+                        TRY AGAIN
+                    </button>
+                </section>
+
+                <!-- ==================== SLIDE 4: TAP TO OPEN ==================== -->
+                <section id="slide-4" class="slide" aria-label="Tap to open card">
+                    <h2 class="text-2xl sm:text-3xl font-semibold text-[#b81d24] mb-4">Tap to open</h2>
+
+                    <div id="open-heart-card" class="crimson-card" role="button" tabindex="0" aria-label="Open card">
+                        <svg class="heart-patch w-[118px] sm:w-[140px] h-auto" viewBox="0 0 140 130">
+                            <path d="M70 116 C64 111, 14 76, 14 42 C14 21, 30 10, 46 10 C57 10, 65 17, 70 25 C75 17, 83 10, 94 10 C110 10, 126 21, 126 42 C126 76, 76 111, 70 116 Z"
+                                  fill="#fcf9f4" stroke="#801419" stroke-width="2"/>
+                            <path d="M70 108 C65 103, 21 72, 21 43 C21 26, 34 17, 47 17 C57 17, 65 23, 70 31 C75 23, 83 17, 93 17 C106 17, 119 26, 119 43 C119 72, 75 103, 70 108 Z"
+                                  fill="none" stroke="#b81d24" stroke-width="1.8" stroke-dasharray="5 4"/>
+                            <text x="70" y="66" text-anchor="middle" fill="#222" style="font-family: var(--font-cute); font-size: 21px; font-weight: 700; letter-spacing: 0.08em;">OPEN</text>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 5: BEST FRIEND CARD ==================== -->
+                <section id="slide-5" class="slide" aria-label="Best friend card">
+                    <div class="w-full max-w-[660px] flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                        <!-- Left: Next button on desktop, below on mobile -->
+                        <div class="order-3 sm:order-1">
+                            <button id="slide5-next" class="pill-btn">next →</button>
+                        </div>
+
+                        <!-- Center: Crimson-bordered Flork Card -->
+                        <div class="order-1 sm:order-2 bg-[#b81d24] p-3 rounded-lg shadow-lg rotate-[-1.5deg]">
+                            <div class="bg-white rounded px-4 py-3 flex flex-col items-center w-[210px] sm:w-[235px]">
+                                <p style="font-family: var(--font-cute);" class="text-base sm:text-lg font-bold text-[#222] text-center leading-tight m-0">
+                                    You are my best friend <span class="text-[#d6242b]">♥</span>
+                                </p>
+                                <!-- Smiling Flork with Stretching Arms -->
+                                <svg class="w-[185px] sm:w-[205px] h-auto my-1" viewBox="0 0 220 155" fill="none">
+                                    <!-- Stretching Left & Right Arms -->
+                                    <g class="flork-arm-left">
+                                        <path d="M78 106 L12 100" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+                                        <path d="M12 100 L6 94 M12 100 L5 103" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+                                    </g>
+                                    <g class="flork-arm-right">
+                                        <path d="M142 106 L208 100" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+                                        <path d="M208 100 L214 94 M208 100 L215 103" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+                                    </g>
+                                    <!-- Flork Body -->
+                                    <path d="M72 150 C70 96, 76 34, 110 34 C144 34, 150 96, 148 150" fill="#fff" stroke="#222" stroke-width="4.2" stroke-linecap="round"/>
+                                    <!-- Cute Eyes & Big Smile -->
+                                    <circle cx="98" cy="64" r="3.6" fill="#222"/>
+                                    <circle cx="122" cy="64" r="3.6" fill="#222"/>
+                                    <ellipse cx="89" cy="72" rx="5.5" ry="3" fill="#ffb3c1"/>
+                                    <ellipse cx="131" cy="72" rx="5.5" ry="3" fill="#ffb3c1"/>
+                                    <path d="M96 78 Q110 92 124 78" stroke="#222" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Right: Cute Blushing Penguin Holding 3 Pastel Balloons -->
+                        <div class="order-2 sm:order-3">
+                            <svg class="w-[115px] sm:w-[140px] h-auto" viewBox="0 0 150 175" fill="none">
+                                <!-- Balloon Strings -->
+                                <path d="M98 62 Q108 86 112 114" stroke="#888" stroke-width="1.4"/>
+                                <path d="M118 52 Q116 84 112 114" stroke="#888" stroke-width="1.4"/>
+                                <path d="M132 70 Q122 92 112 114" stroke="#888" stroke-width="1.4"/>
+                                <!-- 3 Pastel Balloons -->
+                                <ellipse cx="96" cy="44" rx="16" ry="20" fill="#c7b8ff" stroke="#7a68b8" stroke-width="1.5"/>
+                                <ellipse cx="118" cy="34" rx="16" ry="20" fill="#ff9eb5" stroke="#c75470" stroke-width="1.5"/>
+                                <ellipse cx="133" cy="54" rx="15" ry="19" fill="#ff7078" stroke="#b8323a" stroke-width="1.5"/>
+                                <!-- Penguin Body -->
+                                <ellipse cx="64" cy="126" rx="38" ry="40" fill="#7d7276" stroke="#3d3437" stroke-width="2.6"/>
+                                <ellipse cx="64" cy="134" rx="28" ry="30" fill="#ffffff"/>
+                                <!-- Eyes, Cheeks & Beak -->
+                                <circle cx="52" cy="116" r="3.4" fill="#222"/>
+                                <circle cx="76" cy="116" r="3.4" fill="#222"/>
+                                <ellipse cx="45" cy="123" rx="5.5" ry="3.2" fill="#ffa6b8"/>
+                                <ellipse cx="83" cy="123" rx="5.5" ry="3.2" fill="#ffa6b8"/>
+                                <polygon points="60,121 68,121 64,127" fill="#ffb74d" stroke="#3d3437" stroke-width="1.5"/>
+                                <!-- Little Wing holding strings -->
+                                <path d="M94 118 Q106 116 112 114" stroke="#3d3437" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Feet -->
+                                <ellipse cx="50" cy="166" rx="10" ry="5" fill="#ffb74d" stroke="#3d3437" stroke-width="2"/>
+                                <ellipse cx="78" cy="166" rx="10" ry="5" fill="#ffb74d" stroke="#3d3437" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 6: INTERACTIVE BIG HUG CARD ==================== -->
+                <section id="slide-6" class="slide" aria-label="Sending you the biggest hug">
+                    <h2 style="font-family: var(--font-cute);" class="text-2xl sm:text-3xl font-bold text-[#222] text-center mb-1">
+                        Sending you the biggest hug!
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#b81d24] opacity-80 mb-2">(Tap the bears to squish-hug!)</p>
+
+                    <!-- Two Chubby Kawaii Blushing Bears Giving a Tight Squish-Hug -->
+                    <div id="bears-hug-btn" class="bears-hug-wrap my-1" role="button" tabindex="0" aria-label="Squish hug bears">
+                        <svg class="w-[230px] sm:w-[285px] h-auto" viewBox="0 0 280 210" fill="none">
+                            <!-- Floating Little Hearts Above -->
+                            <path d="M140 34 C140 26, 128 26, 128 34 C128 43, 140 50, 140 50 C140 50, 152 43, 152 34 C152 26, 140 26, 140 34 Z" fill="#ff5c7c"/>
+                            <path d="M108 48 C108 43, 100 43, 100 48 C100 54, 108 58, 108 58 C108 58, 116 54, 116 48 C116 43, 108 43, 108 48 Z" fill="#ff8fa3"/>
+                            <path d="M172 48 C172 43, 164 43, 164 48 C164 54, 172 58, 172 58 C172 58, 180 54, 180 48 C180 43, 172 43, 172 48 Z" fill="#ff8fa3"/>
+
+                            <!-- LEFT BEAR (Cream Kawaii Bear) -->
+                            <g>
+                                <!-- Ears -->
+                                <circle cx="72" cy="74" r="16" fill="#fff6e8" stroke="#4a3128" stroke-width="3.2"/>
+                                <circle cx="72" cy="74" r="8" fill="#ffd6dc"/>
+                                <circle cx="122" cy="70" r="15" fill="#fff6e8" stroke="#4a3128" stroke-width="3.2"/>
+                                <circle cx="122" cy="70" r="7.5" fill="#ffd6dc"/>
+                                <!-- Chubby Body & Head -->
+                                <path d="M56 146 C52 104, 64 72, 102 72 C136 72, 148 102, 146 148 C146 184, 128 194, 100 194 C70 194, 58 182, 56 146 Z" fill="#fff6e8" stroke="#4a3128" stroke-width="3.4"/>
+                                <!-- Happy Closed Eyes -->
+                                <path d="M84 106 Q90 100 96 106" stroke="#4a3128" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M112 106 Q118 100 124 106" stroke="#4a3128" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Blushing Cheeks -->
+                                <ellipse cx="80" cy="116" rx="7.5" ry="4.5" fill="#ff9eb5"/>
+                                <ellipse cx="126" cy="116" rx="7.5" ry="4.5" fill="#ff9eb5"/>
+                                <!-- Cute Nose & Smile -->
+                                <ellipse cx="104" cy="113" rx="4.5" ry="3.2" fill="#4a3128"/>
+                                <path d="M98 120 Q104 125 110 120" stroke="#4a3128" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- RIGHT BEAR (Honey-Brown Kawaii Bear) -->
+                            <g>
+                                <!-- Ears -->
+                                <circle cx="158" cy="70" r="15" fill="#d9a16c" stroke="#4a3128" stroke-width="3.2"/>
+                                <circle cx="158" cy="70" r="7.5" fill="#f5c6aa"/>
+                                <circle cx="208" cy="74" r="16" fill="#d9a16c" stroke="#4a3128" stroke-width="3.2"/>
+                                <circle cx="208" cy="74" r="8" fill="#f5c6aa"/>
+                                <!-- Chubby Body & Head -->
+                                <path d="M134 148 C132 102, 144 72, 178 72 C216 72, 228 104, 224 146 C222 182, 210 194, 180 194 C152 194, 134 184, 134 148 Z" fill="#d9a16c" stroke="#4a3128" stroke-width="3.4"/>
+                                <!-- Snout -->
+                                <ellipse cx="176" cy="117" rx="14" ry="10" fill="#fce8d5"/>
+                                <!-- Happy Closed Eyes -->
+                                <path d="M156 106 Q162 100 168 106" stroke="#4a3128" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M184 106 Q190 100 196 106" stroke="#4a3128" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Blushing Cheeks -->
+                                <ellipse cx="152" cy="116" rx="7.5" ry="4.5" fill="#ff8fa3"/>
+                                <ellipse cx="200" cy="116" rx="7.5" ry="4.5" fill="#ff8fa3"/>
+                                <!-- Cute Nose & Smile -->
+                                <ellipse cx="176" cy="113" rx="4.5" ry="3.2" fill="#4a3128"/>
+                                <path d="M170 120 Q176 125 182 120" stroke="#4a3128" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Overlapping Hugging Arms (Squish-Hug!) -->
+                            <path d="M106 142 C124 136, 152 138, 166 148 C168 158, 156 164, 136 160 C122 158, 112 154, 106 142 Z" fill="#fff6e8" stroke="#4a3128" stroke-width="3.2" stroke-linejoin="round"/>
+                            <path d="M178 148 C162 144, 138 148, 126 156 C124 166, 136 172, 154 168 C166 165, 174 158, 178 148 Z" fill="#d9a16c" stroke="#4a3128" stroke-width="3.2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <button id="slide6-next" class="pill-btn mt-2">next →</button>
+                </section>
+
+                <!-- ==================== SLIDE 7: FLOWERS CARD ==================== -->
+                <section id="slide-7" class="slide" aria-label="Flowers for you cutie">
+                    <h2 style="font-family: var(--font-cute);" class="text-2xl sm:text-3xl font-bold text-[#222] text-center mb-1">
+                        Flowers for you cutie
+                    </h2>
+
+                    <div class="w-full max-w-[680px] flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                        <!-- Left: Tilted Vintage Sticker Badge -->
+                        <div class="order-2 sm:order-1 flex flex-col items-center">
+                            <div class="bg-[#fff7f0] border-2 border-[#b81d24] px-3 py-1.5 rounded shadow-md rotate-[-6deg] text-[#b81d24] font-bold text-base sm:text-lg">
+                                "You're the best!" ♥
+                            </div>
+                        </div>
+
+                        <!-- Center: Flork Holding Lush Red Rose Bouquet -->
+                        <div class="order-1 sm:order-2">
+                            <svg class="w-[210px] sm:w-[250px] h-auto" viewBox="0 0 260 205" fill="none">
+                                <!-- Flork Body -->
+                                <path d="M56 196 C54 130, 66 64, 106 64 C144 64, 148 128, 144 196" fill="#fff" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>
+                                <!-- Flork Face -->
+                                <circle cx="94" cy="100" r="4" fill="#222"/>
+                                <circle cx="118" cy="98" r="4" fill="#222"/>
+                                <ellipse cx="84" cy="108" rx="6" ry="3.2" fill="#ffb3c1"/>
+                                <ellipse cx="128" cy="106" rx="6" ry="3.2" fill="#ffb3c1"/>
+                                <path d="M96 116 Q108 126 120 114" stroke="#222" stroke-width="3.2" stroke-linecap="round"/>
+                                <!-- Flork Arm Reaching to Bouquet -->
+                                <path d="M126 136 Q158 130 186 118" stroke="#222" stroke-width="4.5" stroke-linecap="round"/>
+
+                                <!-- Lush Red Rose Bouquet -->
+                                <g transform="translate(148, 22)">
+                                    <!-- Stems & Leaves -->
+                                    <path d="M38 106 L32 154 M44 106 L44 156 M50 106 L58 152" stroke="#3c7a3e" stroke-width="3.2" stroke-linecap="round"/>
+                                    <ellipse cx="22" cy="96" rx="14" ry="8" transform="rotate(-25 22 96)" fill="#4d944f"/>
+                                    <ellipse cx="66" cy="96" rx="14" ry="8" transform="rotate(25 66 96)" fill="#4d944f"/>
+                                    <!-- Ribbon Wrap -->
+                                    <path d="M30 122 L58 122 L54 134 L34 134 Z" fill="#b81d24"/>
+                                    <!-- Cluster of Red Roses -->
+                                    <circle cx="44" cy="64" r="18" fill="#d91e2b"/>
+                                    <circle cx="24" cy="72" r="16" fill="#e6323f"/>
+                                    <circle cx="64" cy="72" r="16" fill="#c41622"/>
+                                    <circle cx="32" cy="50" r="15" fill="#eb3b48"/>
+                                    <circle cx="56" cy="50" r="15" fill="#d11926"/>
+                                    <circle cx="44" cy="82" r="16" fill="#bf131f"/>
+                                    <!-- Rose Swirl Highlights -->
+                                    <path d="M38 62 Q44 56 50 62 Q46 68 40 66" stroke="#ff9ea5" stroke-width="1.8" fill="none"/>
+                                    <path d="M19 70 Q24 65 29 70" stroke="#ff9ea5" stroke-width="1.6" fill="none"/>
+                                    <path d="M58 70 Q64 65 69 70" stroke="#ff9ea5" stroke-width="1.6" fill="none"/>
+                                    <path d="M28 48 Q33 43 38 48" stroke="#ff9ea5" stroke-width="1.6" fill="none"/>
+                                    <path d="M51 48 Q56 43 61 48" stroke="#ff9ea5" stroke-width="1.6" fill="none"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Right: Shy Chibi Doodle + Next Button -->
+                        <div class="order-3 flex flex-col items-center gap-2">
+                            <svg class="w-[74px] sm:w-[88px] h-auto" viewBox="0 0 100 95" fill="none">
+                                <circle cx="50" cy="54" r="30" fill="#fff" stroke="#222" stroke-width="2.6"/>
+                                <path d="M36 48 L44 52 L36 56" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M64 48 L56 52 L64 56" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>
+                                <ellipse cx="34" cy="60" rx="6" ry="3.2" fill="#ffa3b5"/>
+                                <ellipse cx="66" cy="60" rx="6" ry="3.2" fill="#ffa3b5"/>
+                                <path d="M44 62 Q50 68 56 62" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M18 32 C18 28, 12 28, 12 32 C12 36, 18 39, 18 39 C18 39, 24 36, 24 32 C24 28, 18 28, 18 32 Z" stroke="#b81d24" stroke-width="1.8"/>
+                                <path d="M84 26 C84 22, 78 22, 78 26 C78 30, 84 33, 84 33 C84 33, 90 30, 90 26 C90 22, 84 22, 84 26 Z" stroke="#b81d24" stroke-width="1.8"/>
+                            </svg>
+                            <button id="slide7-next" class="pill-btn">next →</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SLIDE 8: SIMPLE & SMALL GRAND FINALE ==================== -->
+                <section id="slide-8" class="slide" aria-label="Birthday note finale">
+                    <!-- Compact Off-White Paper Note Pinned with Red Gingham Washi Tape -->
+                    <article class="finale-note">
+                        <span class="washi-tape left" aria-hidden="true"></span>
+                        <span class="washi-tape right" aria-hidden="true"></span>
+
+                        <h2 style="font-family: var(--font-cute);" class="text-xl sm:text-2xl font-bold text-[#b81d24] mb-2">
+                            Happy Birthday, Kajal! 🎂
+                        </h2>
+
+                        <p style="font-family: var(--font-note); font-size: clamp(1.25rem, 3.6vw, 1.48rem); line-height: 1.38;" class="text-[#3d2426] font-semibold m-0">
+                            Wishing you endless smiles, good vibes, and a year as awesome as you are. So lucky to have you as my best friend. Stay happy always! ♥
+                        </p>
+
+                        <!-- Compact Cute Heart & Sparkle Doodle -->
+                        <div class="flex justify-center mt-3">
+                            <svg class="w-16 h-6" viewBox="0 0 80 28" fill="none">
+                                <path d="M16 14 L18 8 L20 14 L26 16 L20 18 L18 24 L16 18 L10 16 Z" fill="#f5b841"/>
+                                <path d="M40 12 C40 6, 30 6, 30 12 C30 19, 40 24, 40 24 C40 24, 50 19, 50 12 C50 6, 40 6, 40 12 Z" fill="#d9262e"/>
+                                <path d="M62 14 L64 8 L66 14 L72 16 L66 18 L64 24 L62 18 L56 16 Z" fill="#f5b841"/>
+                            </svg>
+                        </div>
+                    </article>
+
+                    <!-- Two Neat Pill Buttons Below the Note -->
+                    <div class="flex items-center justify-center gap-3 mt-5">
+                        <button id="btn-celebrate" class="pill-btn solid">Celebrate 🎉</button>
+                        <button id="btn-replay" class="pill-btn">Replay ↺</button>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /* ==========================================================
+           STATE & DOM REFERENCES
+           ========================================================== */
+        let currentSlide = 1;
+        let isMuted = false;
+        let candleBlown = false;
+        let audioCtx = null;
+
+        const slides = Array.from({ length: 8 }, (_, i) => document.getElementById(`slide-${i + 1}`));
+        const audioToggle = document.getElementById('audio-toggle');
+        const audioOnIcon = document.getElementById('audio-on-icon');
+        const audioOffIcon = document.getElementById('audio-off-icon');
+
+        // Slide 1 elements
+        const blowBtn = document.getElementById('blow-btn');
+        const slide1Next = document.getElementById('slide1-next');
+        const wishPrompt = document.getElementById('wish-prompt');
+        const candleFlame = document.getElementById('candle-flame');
+        const cakeSmoke = document.getElementById('cake-smoke');
+        const popperDoodle = document.getElementById('popper-doodle');
+        const bunnyDoodle = document.getElementById('bunny-doodle');
+
+        // Slide 2–8 interactive buttons
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const btnTryAgain = document.getElementById('btn-try-again');
+        const openHeartCard = document.getElementById('open-heart-card');
+        const slide5Next = document.getElementById('slide5-next');
+        const bearsHugBtn = document.getElementById('bears-hug-btn');
+        const slide6Next = document.getElementById('slide6-next');
+        const slide7Next = document.getElementById('slide7-next');
+        const btnCelebrate = document.getElementById('btn-celebrate');
+        const btnReplay = document.getElementById('btn-replay');
+
+        /* ==========================================================
+           1. PROCEDURAL WEB AUDIO API SOUND EFFECTS
+           ========================================================== */
+        function initAudio() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, dur = 0.2, type = 'sine', vol = 0.08, delay = 0, slideTo = null) {
+            if (isMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + dur + 0.02);
+        }
+
+        function playNoise(dur, fStart, fEnd, vol = 0.09) {
+            if (isMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+            const t = audioCtx.currentTime;
+            const len = Math.floor(audioCtx.sampleRate * dur);
+            const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(fStart, t);
+            filter.frequency.exponentialRampToValueAtTime(fEnd, t + dur);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.exponentialRampToValueAtTime(vol, t + dur * 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            src.start(t);
+            src.stop(t + dur + 0.02);
+        }
+
+        const sfxClick = () => playTone(620, 0.08, 'sine', 0.06, 0, 820);
+        const sfxBlow = () => playNoise(0.28, 1250, 320, 0.12);
+        const sfxPop = () => {
+            playTone(340, 0.09, 'triangle', 0.14, 0, 120);
+            playNoise(0.07, 2100, 600, 0.09);
+        };
+        const sfxSquish = () => {
+            playTone(320, 0.14, 'sine', 0.11, 0, 680);
+            playTone(680, 0.12, 'triangle', 0.06, 0.06, 880);
+        };
+        const sfxQuack = () => {
+            // Comical duck quack
+            playTone(460, 0.14, 'sawtooth', 0.08, 0, 290);
+            playTone(430, 0.16, 'sawtooth', 0.08, 0.15, 250);
+        };
+        const sfxBirthdayChime = () => {
+            // Soft music-box Happy Birthday phrase
+            const notes = [
+                [392.00, 0.00, 0.28], [392.00, 0.30, 0.28], [440.00, 0.60, 0.50],
+                [392.00, 1.15, 0.50], [523.25, 1.70, 0.50], [493.88, 2.25, 0.85],
+                [392.00, 3.25, 0.28], [392.00, 3.55, 0.28], [440.00, 3.85, 0.50],
+                [392.00, 4.40, 0.50], [587.33, 4.95, 0.50], [523.25, 5.50, 0.95]
+            ];
+            notes.forEach(([f, d, len]) => playTone(f, len + 0.2, 'sine', 0.075, d));
+        };
+
+        audioToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isMuted = !isMuted;
+            audioOnIcon.classList.toggle('hidden', isMuted);
+            audioOffIcon.classList.toggle('hidden', !isMuted);
+            if (!isMuted) sfxClick();
+        });
+
+        /* ==========================================================
+           2. HIGH-DPI CANVAS: SPARKLES, CONFETTI & OUTLINE HEARTS
+           ========================================================== */
+        const canvas = document.getElementById('fx-canvas');
+        const ctx = canvas.getContext('2d');
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+
+        function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W * dpr;
+            canvas.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const confettiColors = ['#d91e2b', '#ff6b8b', '#ffd166', '#ff9eb5', '#b81d24', '#ffe599'];
+        const particles = [];
+
+        // Subtle ambient floating sparkles
+        const sparkles = Array.from({ length: 18 }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 2 + Math.random() * 2.5,
+            vy: -0.18 - Math.random() * 0.25,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        function drawOutlineHeart(x, y, size, color, alpha, rot, filled = false) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rot);
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.moveTo(0, size * 0.3);
+            ctx.bezierCurveTo(-size * 0.5, -size * 0.35, -size, size * 0.25, 0, size);
+            ctx.bezierCurveTo(size, size * 0.25, size * 0.5, -size * 0.35, 0, size * 0.3);
+            if (filled) {
+                ctx.fillStyle = color;
+                ctx.fill();
+            } else {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function spawnConfetti(x, y, count = 65) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 2.4 + Math.random() * 6.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3.2,
+                    size: 5 + Math.random() * 5,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.22,
+                    gravity: 0.14,
+                    drag: 0.975,
+                    alpha: 1,
+                    decay: 0.011 + Math.random() * 0.008,
+                    type: Math.random() < 0.28 ? 'filled-heart' : 'confetti'
+                });
+            }
+        }
+
+        function spawnHeartBurst(x, y, count = 7, filled = false) {
+            for (let i = 0; i < count; i++) {
+                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+                const speed = 1.2 + Math.random() * 2.8;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.8,
+                    size: 6 + Math.random() * 5,
+                    color: Math.random() < 0.5 ? '#b81d24' : '#ff5c7c',
+                    rot: (Math.random() - 0.5) * 0.6,
+                    rotSpeed: (Math.random() - 0.5) * 0.05,
+                    gravity: -0.02,
+                    drag: 0.98,
+                    alpha: 1,
+                    decay: 0.018,
+                    type: filled ? 'filled-heart' : 'outline-heart'
+                });
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, W, H);
+
+            // Ambient sparkles
+            for (const s of sparkles) {
+                s.phase += 0.035;
+                s.y += s.vy;
+                if (s.y < -10) { s.y = H + 10; s.x = Math.random() * W; }
+                const a = 0.2 + 0.35 * Math.sin(s.phase);
+                ctx.save();
+                ctx.globalAlpha = a;
+                ctx.fillStyle = '#f2b650';
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Active particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.vx *= p.drag;
+                p.vy = p.vy * p.drag + p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rot += p.rotSpeed;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                if (p.type === 'outline-heart') {
+                    drawOutlineHeart(p.x, p.y, p.size, p.color, p.alpha, p.rot, false);
+                } else if (p.type === 'filled-heart') {
+                    drawOutlineHeart(p.x, p.y, p.size, p.color, p.alpha, p.rot, true);
+                } else {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size * 0.3, p.size, p.size * 0.6);
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+        requestAnimationFrame(animateCanvas);
+
+        // Click/Tap anywhere for outline heart bursts
+        window.addEventListener('pointerdown', (e) => {
+            initAudio();
+            if (!e.target.closest('button')) {
+                spawnHeartBurst(e.clientX, e.clientY, 5, false);
+            }
+        });
+
+        /* ==========================================================
+           3. SLIDE NAVIGATION & INTERACTIONS
+           ========================================================== */
+        function goToSlide(num) {
+            slides.forEach((s, idx) => s.classList.toggle('active', idx + 1 === num));
+            currentSlide = num;
+
+            if (num === 3) {
+                sfxQuack();
+            } else if (num === 8) {
+                sfxBirthdayChime();
+                spawnConfetti(W * 0.5, H * 0.32, 55);
+            }
+        }
+
+        // Slide 1: Blow out candle
+        blowBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (candleBlown) return;
+            candleBlown = true;
+            sfxBlow();
+            setTimeout(sfxPop, 160);
+
+            candleFlame.style.display = 'none';
+            cakeSmoke.classList.remove('rising');
+            void cakeSmoke.offsetWidth;
+            cakeSmoke.classList.add('rising');
+
+            popperDoodle.classList.add('hidden');
+            bunnyDoodle.classList.remove('hidden');
+
+            blowBtn.classList.add('hidden');
+            wishPrompt.textContent = 'Yay! 🎉';
+            slide1Next.classList.remove('hidden');
+
+            spawnConfetti(W * 0.5, H * 0.42, 70);
+        });
+
+        slide1Next.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxClick();
+            goToSlide(2);
+        });
+
+        // Slide 2: YES -> Slide 4 | NO -> Slide 3 (Angry Duck)
+        btnYes.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxPop();
+            spawnHeartBurst(e.clientX, e.clientY, 12, true);
+            goToSlide(4);
+        });
+
+        btnNo.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goToSlide(3);
+        });
+
+        // Slide 3: TRY AGAIN -> Slide 2
+        btnTryAgain.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxClick();
+            goToSlide(2);
+        });
+
+        // Slide 4: Tap stitched OPEN heart card -> Slide 5
+        function openCardHandler(e) {
+            e.stopPropagation();
+            sfxPop();
+            const rect = openHeartCard.getBoundingClientRect();
+            spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18, true);
+            setTimeout(() => goToSlide(5), 240);
+        }
+        openHeartCard.addEventListener('click', openCardHandler);
+        openHeartCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCardHandler(e); }
+        });
+
+        // Slide 5: Next -> Slide 6
+        slide5Next.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxClick();
+            goToSlide(6);
+        });
+
+        // Slide 6: Interactive Squish-Hug Bears
+        function squishBears(e) {
+            e.stopPropagation();
+            sfxSquish();
+            bearsHugBtn.classList.remove('squishing');
+            void bearsHugBtn.offsetWidth;
+            bearsHugBtn.classList.add('squishing');
+            const rect = bearsHugBtn.getBoundingClientRect();
+            spawnHeartBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.35, 14, true);
+        }
+        bearsHugBtn.addEventListener('click', squishBears);
+        bearsHugBtn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); squishBears(e); }
+        });
+
+        slide6Next.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxClick();
+            goToSlide(7);
+        });
+
+        // Slide 7: Next -> Slide 8
+        slide7Next.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxClick();
+            goToSlide(8);
+        });
+
+        // Slide 8: Celebrate & Replay
+        btnCelebrate.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxPop();
+            spawnConfetti(W * 0.25, H * 0.38, 45);
+            spawnConfetti(W * 0.75, H * 0.38, 45);
+        });
+
+        btnReplay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sfxClick();
+            // Reset Slide 1 cake state cleanly
+            candleBlown = false;
+            candleFlame.style.display = '';
+            cakeSmoke.classList.remove('rising');
+            popperDoodle.classList.remove('hidden');
+            bunnyDoodle.classList.add('hidden');
+            wishPrompt.textContent = 'Make a wish';
+            blowBtn.classList.remove('hidden');
+            slide1Next.classList.add('hidden');
+            goToSlide(1);
+        });
+    </script>
+</body>
+</html>
